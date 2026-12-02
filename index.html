@@ -116,6 +116,9 @@
   .tag-blue{background:var(--blue);color:var(--white);font-size:13px;padding:4px 12px}
   .sec-note{margin:0;font-size:16px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+  /* כמה אנשי מקצוע באותו תחום: כרטיס אחד מתחת לשני, כל אחד בגובה של עצמו */
+  .grid.stack{grid-template-columns:1fr;align-items:start}
+  .grid.stack .card .col:last-child{flex:1 1 320px}
   .card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-wrap:wrap;gap:18px 28px}
   .card .col{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:14px}
   .who{display:flex;align-items:center;gap:14px}
@@ -556,7 +559,7 @@
           tag = '<span class="tag tag-blue">' + people.length + " אנשי מקצוע</span>";
           note = '<p class="sec-note">כל איש מקצוע כאן מתאים למצב אחר. בחרי לפי מה שמתאר אותך:</p>';
         }
-        inner = '<div class="grid">' + people.map(function (p) {
+        inner = '<div class="grid' + (people.length > 1 ? ' stack' : '') + '">' + people.map(function (p) {
           var blob = BLOBS[blobI++ % BLOBS.length];
           var ph = photoSrc(p[12]);
           var photo = ph ? '<img class="photo" src="' + esc(ph) + '" alt="' + esc(p[1]) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + ic + '\';this.style.objectFit=\'contain\';this.style.padding=\'14px\';this.style.boxSizing=\'border-box\'">'
