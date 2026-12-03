@@ -113,7 +113,7 @@
   .sec-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .sec-head img{width:44px;height:44px}
   .sec-head h3{margin:0;font-size:24px}
-  .tag-blue{background:var(--blue);color:var(--white);font-size:13px;padding:4px 12px}
+  .tag-blue{background:var(--blue);color:var(--white);font-size:14px;font-weight:700;min-width:28px;height:28px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;align-self:center}
   .sec-note{margin:0;font-size:16px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
   /* כמה אנשי מקצוע באותו תחום: כרטיס אחד מתחת לשני, כל אחד בגובה של עצמו */
@@ -205,8 +205,9 @@
   footer .legal p{margin:0;font-size:13px;color:rgba(255,255,255,.8);max-width:760px}
   footer .brand{display:flex;align-items:center;gap:14px 32px;flex-wrap:wrap;font-size:15px;font-weight:600;color:var(--pink)}
   footer .pair{display:inline-flex;align-items:center;gap:10px}
-  footer .brand img{width:40px;height:40px}
+  footer .brand img{width:44px;height:44px}
   footer .brand img.wide{width:auto;height:36px}
+  footer .brand .pair > span{font-size:22px;font-weight:700;line-height:1}
   .notice{background:var(--tint);border-radius:14px;padding:12px 16px;font-size:14px}
 </style>
 </head>
@@ -221,7 +222,7 @@
       <img src="assets/logo-osot.svg" alt="מועדון עושות נכון כסף">
     </div>
     <div class="hero-text">
-      <span class="tag tag-dark">מעטפת אנשי המקצוע של הקהילה</span>
+      <span class="tag tag-dark">מעטפת היועצים של הקהילה</span>
       <h1 data-text="כותרת ראשית">הנבחרת שלנו – נשות ואנשי מקצוע שאנחנו סומכות עליהם עם הכסף שלנו</h1>
       <p class="lead" data-text="משפט פתיחה">כל אחת ואחד מהם נבחר אישית על ידינו. אם את לא בטוחה למי את צריכה לפנות בשלב הזה, דברי איתנו ואנחנו נכוון אותך.</p>
       <div class="row">
@@ -556,7 +557,7 @@
         var people = pros.filter(function (p) { return clean(p[0]) === title; });
         if (!people.length) return "";
         if (people.length > 1) {
-          tag = '<span class="tag tag-blue">' + people.length + " אנשי מקצוע</span>";
+          tag = '<span class="tag tag-blue" aria-label="' + people.length + ' אנשי מקצוע">' + people.length + "</span>";
           note = '<p class="sec-note">כל איש מקצוע כאן מתאים למצב אחר. בחרי לפי מה שמתאר אותך:</p>';
         }
         inner = '<div class="grid' + (people.length > 1 ? ' stack' : '') + '">' + people.map(function (p) {
